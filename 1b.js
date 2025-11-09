@@ -21,7 +21,13 @@
  *   輸出: ["mouse"]
  */
 function getLowStock(products) {
- 
+  var result = [];
+  for (let i = 0; i < products.length; i++) {
+    if (products[i].stock < 10) {
+      result.push(products[i].name);
+    }
+  }
+  return result;
 }
 
 
@@ -43,7 +49,15 @@ function getLowStock(products) {
  *   結果: [{ name: "mouse", stock: 15 }]
  */
 function updateStock(products, updates) {
-  
+  var result = [];
+  for (let i = 0; i < products.length; i++) {
+      if (typeof updates[products[i].name] === "undefined") {
+        result.push({name: products[i].name, stock: products[i].stock});
+      } else {
+        result.push({name: products[i].name, stock: updates[products[i].name]});
+      }
+  }
+  return result;
 }
 
 
