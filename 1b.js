@@ -21,13 +21,13 @@
  *   輸出: ["mouse"]
  */
 function getLowStock(products) {
-  var result = [];
-  for (let i = 0; i < products.length; i++) {
+  let container = [];
+  for (var i = 0; i < products.length; i++) {
     if (products[i].stock < 10) {
-      result.push(products[i].name);
+      container.push(products[i].name);
     }
   }
-  return result;
+  return container;
 }
 
 
@@ -50,12 +50,13 @@ function getLowStock(products) {
  */
 function updateStock(products, updates) {
   var result = [];
-  for (let i = 0; i < products.length; i++) {
-      if (typeof updates[products[i].name] === "undefined") {
-        result.push({name: products[i].name, stock: products[i].stock});
-      } else {
-        result.push({name: products[i].name, stock: updates[products[i].name]});
-      }
+  for (var i = 0; i < products.length; i++) {
+    var objectName = products[i].name;
+    if (typeof updates[objectName]  === "undefined") {
+      result.push ({name: products[i].name, stock: products[i].stock});
+    } else {
+      result.push ({name: products[i].name, stock: updates[objectName]});
+    }
   }
   return result;
 }
